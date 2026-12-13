@@ -1,3 +1,2 @@
-from schemas.comment import CommentSchema, CommentDeleteSchema, CommentUpdateSchema, CommentViewSchema, show_comment
-from schemas.media import MediaSchema, SearchMediaSchema, MediaViewSchema,MediasListSchema, MediaDeleteSchema,MediaUpdateSchema, show_media, show_medias
+from schemas.claim import ClaimSchema, SearchClaimSchema, ClaimViewSchema, ClaimsListSchema, ClaimDeleteSchema, show_claim, show_claims
 from schemas.error import ErrorSchema

@@ -4,8 +4,8 @@ from sqlalchemy import create_engine
 import os
 
 from model.base import Base
-from model.comment import Comment
-from model.media import Media
+from model.claim import Claim
+from model.predictor import FEATURES, load_pipeline, predict_outcome
 
 db_path = "database/"
 

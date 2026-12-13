@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -7,24 +7,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <title>Media Archive</title>
+    <title>Car Insurance Claim Predictor</title>
 </head>
 
 <body>
     <div class="banner">
         <div class="banner-content">
-            <h1>Media Archive</h1>
-            <p>List all the media you're currently following, whether it's books, movies, mangas, or anything else! </p>
+            <h1>Car Insurance Claim Predictor</h1>
+            <p>Enter a customer's profile and driving history to predict whether they will make an insurance claim.</p>
         </div>
     </div>
 
     <div class="container">
         <div class="search-section">
-            <input type="text" class="search-box" id="searchBox" placeholder="Search elements by name..." onblur="">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search records by name...">
             <button class="search-btn" id="searchBtn">Search</button>
-            <button class="add-btn" id="addBtn">Add something!</button>
+            <button class="add-btn" id="addBtn">New prediction</button>
         </div>
 
         <div id="current-search"></div>
@@ -32,41 +30,117 @@
         <div class="elements-grid" id="elementsGrid"> </div>
     </div>
 
-    <dialog class="modal" id="MediaModal">
+    <dialog class="modal" id="ClaimModal">
         <div class="modal-content">
-            <h2>Add any media!</h2>
-            <form id="addMediaForm">
+            <h2>New customer</h2>
+            <form id="addClaimForm">
                 <div class="form-group">
-                    <label for="mediaName">Title:</label>
-                    <input type="text" id="mediaName" required placeholder="Enter the title">
+                    <label for="name">Name / label:</label>
+                    <input type="text" id="name" required maxlength="140"
+                        placeholder="A label or pseudonym, e.g. Customer 001">
                 </div>
-                <div class="form-group">
-                    <label for="mediaCategory">Category:</label>
-                    <select id="mediaCategory" required>
-                        <option value="Movie">Movie</option>
-                        <option value="Book">Book</option>
-                        <option value="Manga">Manga</option>
-                        <option value="Series">Series</option>
-
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="mediaProgress">Progress:</label>
-                    <input type="text" id="mediaProgress" required placeholder="Enter you current progress"
-                        maxlength="6">
-                </div>
-                <div class="form-group">
-                    <label class="checkbox-label">
-                        Completed
-                        <input type="checkbox" id="mediaCompleted">
-                    </label>
-                </div>
-                <div class="form-group">
-                    <label>Date Started:</label>
-                    <input type="date" id="mediaDataStarted">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <select id="age" required>
+                            <option value="0">16-25</option>
+                            <option value="1">26-39</option>
+                            <option value="2">40-64</option>
+                            <option value="3">65+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender:</label>
+                        <select id="gender" required>
+                            <option value="0">Female</option>
+                            <option value="1">Male</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="driving_experience">Driving experience:</label>
+                        <select id="driving_experience" required>
+                            <option value="0">0-9 years</option>
+                            <option value="1">10-19 years</option>
+                            <option value="2">20-29 years</option>
+                            <option value="3">30+ years</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">Education:</label>
+                        <select id="education" required>
+                            <option value="0">None</option>
+                            <option value="1">High school</option>
+                            <option value="2">University</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="income">Income:</label>
+                        <select id="income" required>
+                            <option value="0">Poverty</option>
+                            <option value="1">Working class</option>
+                            <option value="2">Middle class</option>
+                            <option value="3">Upper class</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="credit_score">Credit score (0 to 1):</label>
+                        <input type="number" id="credit_score" required min="0" max="1" step="any" value="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle_ownership">Owns the vehicle:</label>
+                        <select id="vehicle_ownership" required>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle_year">Vehicle year:</label>
+                        <select id="vehicle_year" required>
+                            <option value="0">Before 2015</option>
+                            <option value="1">After 2015</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle_type">Vehicle type:</label>
+                        <select id="vehicle_type" required>
+                            <option value="0">Sedan</option>
+                            <option value="1">Sports car</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="annual_mileage">Annual mileage:</label>
+                        <input type="number" id="annual_mileage" required min="0" max="100000" step="any"
+                            value="12000">
+                    </div>
+                    <div class="form-group">
+                        <label for="married">Married:</label>
+                        <select id="married" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="children">Has children:</label>
+                        <select id="children" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="speeding_violations">Speeding violations:</label>
+                        <input type="number" id="speeding_violations" required min="0" max="50" step="1" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="duis">DUIs:</label>
+                        <input type="number" id="duis" required min="0" max="20" step="1" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="past_accidents">Past accidents:</label>
+                        <input type="number" id="past_accidents" required min="0" max="50" step="1" value="0">
+                    </div>
                 </div>
                 <div class="modal-buttons">
-                    <button type="submit" class="modal-btn submitBtn" id="submitBtn">Add</button>
+                    <button type="submit" class="modal-btn submitBtn" id="submitBtn">Predict</button>
                     <button type="button" class="modal-btn cancelBtn" id="cancelBtn">Cancel</button>
                 </div>
             </form>
