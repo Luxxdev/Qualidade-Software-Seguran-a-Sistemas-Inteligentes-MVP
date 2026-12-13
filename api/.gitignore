@@ -1,0 +1,5 @@
+
+.fuse_hidden*
+venv/
+database/
+__pycache__/
